@@ -1,0 +1,457 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-main:      #0a0a0f;
+  --bg-card:      #13131a;
+  --bg-card2:     #1a1a24;
+  --accent-green: #00ff87;
+  --accent-pink:  #ff2d78;
+  --accent-blue:  #4d9fff;
+  --accent-yellow:#ffd166;
+  --text-primary: #ffffff;
+  --text-muted:   #7a7a9a;
+  --border-color: #2a2a3a;
+  --font-heading: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  background-image: radial-gradient(circle, #2a2a3a 1px, transparent 1px);
+  background-size: 30px 30px;
+  overflow-x: hidden;
+}
+
+/* Decorative green blob top left */
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,255,135,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Decorative pink blob bottom right */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255,45,120,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== HEADER ===== */
+/* streak-box sits right, logo sits left */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Focus Room gradient text */
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+}
+
+/* Streak pill on right side of header */
+.streak-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 8px 14px;
+  border-radius: 50px;
+}
+
+.streak-icon {
+  font-size: 16px;
+}
+
+/* streak number — yellow color */
+.streak-count {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--accent-yellow);
+  font-weight: 700;
+}
+
+.streak-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== QUOTE BOX ===== */
+.quote-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-green);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.quote-text {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ===== TIMER SECTION ===== */
+.timer-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  animation: fadeInUp 0.6s ease 0.1s forwards;
+  opacity: 0;
+}
+
+/* ===== MODE TABS ===== */
+.mode-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 2rem;
+  background: var(--bg-main);
+  padding: 6px;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+}
+
+.mode-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+/* Selected mode button */
+.mode-btn.active {
+  background: var(--bg-card2);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+}
+
+/* ===== TIMER DISPLAY — big numbers ===== */
+.timer-display {
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  font-weight: 800;
+  letter-spacing: -4px;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  text-shadow: 0 0 40px rgba(0, 255, 135, 0.2);
+  line-height: 1;
+}
+
+/* Blinking colon between minutes and seconds */
+.colon {
+  color: var(--accent-green);
+  animation: blink 1s infinite;
+}
+
+/* ===== TIMER CONTROL BUTTONS ===== */
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Base style for all buttons */
+.btn {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+/* Start button — solid green */
+.btn-start {
+  background: var(--accent-green);
+  color: #000000;
+  font-weight: 700;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 255, 135, 0.35);
+}
+
+.btn-start:active {
+  transform: translateY(0px);
+}
+
+/* Reset button — outlined */
+.btn-reset {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.btn-reset:hover {
+  border-color: var(--accent-pink);
+  color: var(--accent-pink);
+  transform: translateY(-2px);
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+/* ===== TODO SECTION ===== */
+.todo-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 1.75rem;
+  animation: fadeInUp 0.6s ease 0.2s forwards;
+  opacity: 0;
+}
+
+/* ===== TODO INPUT ROW ===== */
+/* input and add button sit side by side */
+.todo-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.todo-input {
+  flex: 1;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+/* Input glows when clicked */
+.todo-input:focus {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.1);
+}
+
+.todo-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Add button — pink */
+.btn-add {
+  background: var(--accent-pink);
+  color: white;
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 45, 120, 0.35);
+}
+
+/* ===== TODO LIST ===== */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Each task item */
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: slideIn 0.3s ease forwards;
+}
+
+.todo-list li:hover {
+  border-color: var(--accent-blue);
+  transform: translateX(4px);
+}
+
+/* Blue dot before each task */
+.todo-list li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+/* Completed task — strikethrough */
+.todo-list li.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  border-color: transparent;
+}
+
+/* Green dot when task is done */
+.todo-list li.done::before {
+  background: var(--accent-green);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+/* ===== RESPONSIVE — mobile screens ===== */
+@media (max-width: 480px) {
+
+  .timer-display {
+    font-size: 4.5rem;
+  }
+
+  .mode-tabs {
+    gap: 4px;
+  }
+
+  .mode-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .todo-input-row {
+    flex-direction: column;
+  }
+
+  .btn-add {
+    width: 100%;
+    text-align: center;
+  }
+
+}
